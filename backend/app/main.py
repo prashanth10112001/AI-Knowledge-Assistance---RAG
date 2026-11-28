@@ -1,5 +1,7 @@
 from contextlib import asynccontextmanager
 
+from app.api.health import router as health_router
+from app.api.ready import router as ready_router
 from app.core.logging import configure_logging, logger
 from app.core.request_context import RequestContextMiddleware
 from fastapi import FastAPI
@@ -19,6 +21,9 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="AI Knowledge Assistant", version="0.0.1", lifespan=lifespan)
 
 app.add_middleware(RequestContextMiddleware)
+
+app.include_router(health_router)
+app.include_router(ready_router)
 
 
 @app.get("/")
