@@ -1,10 +1,11 @@
 from contextlib import asynccontextmanager
 
+from fastapi import FastAPI
+
 from app.api.health import router as health_router
 from app.api.ready import router as ready_router
 from app.core.logging import configure_logging, logger
 from app.core.request_context import RequestContextMiddleware
-from fastapi import FastAPI
 
 
 @asynccontextmanager

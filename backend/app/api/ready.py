@@ -1,7 +1,8 @@
-from app.core.redis import redis_client
-from app.db.session import engine
 from fastapi import APIRouter, HTTPException
 from sqlalchemy import text
+
+from app.core.redis import redis_client
+from app.db.session import engine
 
 router = APIRouter(tags=["Health"])
 
